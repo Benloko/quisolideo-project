@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#143a1c"/><stop offset="1" stop-color="#2f7d34"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.8" cy="0.05" r="0.78">
+      <stop offset="0" stop-color="#f2d79a" stop-opacity=".30"/>
+      <stop offset="1" stop-color="#f2d79a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.08" cy="0.95" r="0.6">
+      <stop offset="0" stop-color="#000000" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2.5" cy="2.5" r="1.9" fill="#ffffff" opacity=".14"/>
+    </pattern>
+    <clipPath id="dotsClip"><circle cx="220" cy="150" r="205"/></clipPath>
+    <clipPath id="weaveClip"><rect x="452" y="227" width="296" height="296" rx="14"/></clipPath>
+    <clipPath id="motifClip"><rect x="0" y="0" width="1200" height="750"/></clipPath>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <rect width="1200" height="750" fill="url(#glow)"/>
+  <rect width="1200" height="750" fill="url(#glow2)"/>
+  <circle cx="220" cy="150" r="205" fill="url(#dots)"/>
+  <circle cx="220" cy="150" r="250" fill="none" stroke="#ffffff" stroke-opacity=".10" stroke-width="2"/>
+  <circle cx="220" cy="150" r="290" fill="none" stroke="#ffffff" stroke-opacity=".06" stroke-width="2"/>
+  <circle cx="150" cy="690" r="230" fill="#ffffff" opacity=".035"/>
+  <rect x="34" y="34" width="1132" height="682" rx="20" fill="none" stroke="#ffffff" stroke-opacity=".16" stroke-width="2"/>
+  <path d="M34 64 L34 34 L64 34" fill="none" stroke="#f2d79a" stroke-opacity=".55" stroke-width="3"/>
+<path d="M1166 64 L1166 34 L1136 34" fill="none" stroke="#f2d79a" stroke-opacity=".55" stroke-width="3"/>
+<path d="M34 686 L34 716 L64 716" fill="none" stroke="#f2d79a" stroke-opacity=".55" stroke-width="3"/>
+<path d="M1166 686 L1166 716 L1136 716" fill="none" stroke="#f2d79a" stroke-opacity=".55" stroke-width="3"/>
+  <g stroke="#f2d79a" stroke-opacity=".7" stroke-width="3" fill="none"><path d="M62 688 h66"/></g>
+  <circle cx="136" cy="688" r="3.4" fill="#f2d79a"/>
+  <g fill="none" stroke="#f6f1e3" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" clip-path="url(#motifClip)">
+    
+<path d="M356 424 Q 600 396 844 424" stroke-opacity=".45"/>
+<path d="M946.0 176.0 L970.0 176.0" stroke="#f2d79a" stroke-width="7" stroke-linecap="round" opacity="0.9"/>
+<path d="M924.3 228.3 L941.3 245.3" stroke="#f2d79a" stroke-width="7" stroke-linecap="round" opacity="0.9"/>
+<path d="M872.0 250.0 L872.0 274.0" stroke="#f2d79a" stroke-width="7" stroke-linecap="round" opacity="0.9"/>
+<path d="M819.7 228.3 L802.7 245.3" stroke="#f2d79a" stroke-width="7" stroke-linecap="round" opacity="0.9"/>
+<path d="M798.0 176.0 L774.0 176.0" stroke="#f2d79a" stroke-width="7" stroke-linecap="round" opacity="0.9"/>
+<path d="M819.7 123.7 L802.7 106.7" stroke="#f2d79a" stroke-width="7" stroke-linecap="round" opacity="0.9"/>
+<path d="M872.0 102.0 L872.0 78.0" stroke="#f2d79a" stroke-width="7" stroke-linecap="round" opacity="0.9"/>
+<path d="M924.3 123.7 L941.3 106.7" stroke="#f2d79a" stroke-width="7" stroke-linecap="round" opacity="0.9"/>
+<circle cx="872" cy="176" r="54" stroke="#f2d79a"/>
+<path d="M600 400 L 320 650" stroke-opacity=".7"/><path d="M600 400 L 440 650" stroke-opacity=".7"/><path d="M600 400 L 550 650" stroke-opacity=".7"/><path d="M600 400 L 650 650" stroke-opacity=".7"/><path d="M600 400 L 760 650" stroke-opacity=".7"/><path d="M600 400 L 880 650" stroke-opacity=".7"/>
+<path d="M420 566 V 470"/>
+<path d="M420 512 C 388 512 364 494 358 468 C 390 464 414 482 420 512"/>
+<path d="M420 538 C 452 538 476 520 482 494 C 450 490 426 508 420 538"/>
+<path d="M300 664 Q 600 628 900 664" stroke-opacity=".35"/>
+
+  </g>
+</svg>
