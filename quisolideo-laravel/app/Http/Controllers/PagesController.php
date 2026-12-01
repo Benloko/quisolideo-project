@@ -19,11 +19,6 @@ class PagesController extends Controller
         return view('about');
     }
 
-    public function boutique()
-    {
-        return view('boutique');
-    }
-
     public function mentions()
     {
         return view('mentions');
@@ -42,15 +37,20 @@ class PagesController extends Controller
     public function contactSubmit(Request $request)
     {
         $data = $request->validate([
-            'name' => 'required|string|max:120',
+            'name' => 'required|string|min:2|max:120',
             'email' => 'required|email|max:190',
-            'message' => 'required|string|max:4000',
+            'subject' => 'nullable|string|max:80',
+            'message' => 'required|string|min:10|max:4000',
         ]);
+
+        $subject = trim((string) ($data['subject'] ?? ''));
 
         ContactMessage::create([
             'name' => $data['name'],
             'email' => $data['email'],
-            'message' => $data['message'],
+            'message' => $subject !== ''
+                ? "Objet : {$subject}\n\n{$data['message']}"
+                : $data['message'],
             'read_flag' => false,
         ]);
 

@@ -1,91 +1,250 @@
 @extends('layouts.app')
 
+@section('title', 'Contact — Éditions Qui Soli Deo')
+@section('meta_description', "Contactez les Éditions Qui Soli Deo : formations, partenariats, édition et impression. Réponse sous 24 à 48 heures ouvrées.")
+
 @section('content')
-<section class="page-hero page-hero--contact py-4">
-  <div class="container px-3 px-md-4 contact-page-head">
-    <div>
-      <span class="section-badge mb-2">Contact</span>
-      <h1 class="mb-1">Parlons de votre besoin</h1>
-      <p class="text-muted mb-0">Question, inscription ou partenariat: envoyez votre message et nous revenons vers vous rapidement.</p>
-    </div>
-  </div>
-</section>
+<div class="contact-page">
 
-<section class="pt-2 pb-5">
-  <div class="container px-3 px-md-4 contact-shell">
-    @if(session('success'))
-      <div class="alert alert-success mb-4">{{ session('success') }}</div>
-    @endif
-
-    @if($errors->any())
-      <div class="alert alert-danger mb-4">
-        <div class="fw-semibold">Veuillez corriger les champs en erreur.</div>
-      </div>
-    @endif
-
-    <div class="row g-4 align-items-start">
-      <div class="col-12 col-xl-5">
-        <aside class="contact-side-card">
-          <h2>Nous contacter</h2>
-          <p>
-            Decrivez votre besoin en quelques lignes. Nous vous orientons vers la solution la plus adaptee
-            et vous proposons un suivi clair.
+  <header class="about-hero contact-hero">
+    <div class="container px-3 px-md-4">
+      <div class="about-hero-grid">
+        <div>
+          <span class="about-hero-eyebrow">Contact</span>
+          <h1>Parlons de votre <em>projet</em>.</h1>
+          <p class="about-hero-lead">
+            Une question sur une formation, un partenariat ou un devis d'impression&nbsp;?
+            Écrivez-nous : nous identifions la bonne personne et revenons vers vous sous 24 à 48 heures ouvrées.
           </p>
+          <div class="about-hero-actions">
+            <a href="#formulaire" class="btn btn-light">Écrire un message</a>
+            <a href="{{ route('trainings.index') }}" class="btn btn-outline-light">Voir les formations</a>
+          </div>
+        </div>
 
-          <div class="contact-points">
-            <div class="contact-point">
-              <strong>Formations</strong>
-              <span>Informations, disponibilites et inscriptions.</span>
+        <aside class="about-hero-panel">
+          <p class="about-hero-panel-title">Nous traitons</p>
+          <ul class="about-hero-facts">
+            <li class="about-hero-fact">
+              <span class="about-hero-fact-num">01</span>
+              <span>
+                <strong>Formations &amp; inscriptions</strong>
+                <span>Parcours, calendrier et conditions d'admission.</span>
+              </span>
+            </li>
+            <li class="about-hero-fact">
+              <span class="about-hero-fact-num">02</span>
+              <span>
+                <strong>Partenariats &amp; projets</strong>
+                <span>Actions communes, interventions et appuis.</span>
+              </span>
+            </li>
+            <li class="about-hero-fact">
+              <span class="about-hero-fact-num">03</span>
+              <span>
+                <strong>Édition &amp; impression</strong>
+                <span>Devis, supports de communication et accompagnement de projets.</span>
+              </span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <section class="contact-main" id="formulaire">
+    <div class="container px-3 px-md-4">
+      @if(session('success'))
+        <div class="contact-flash contact-flash--ok" role="status">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="m8.5 12.2 2.4 2.4 4.6-4.9"></path>
+          </svg>
+          <div>
+            <strong>Message envoyé</strong>
+            <span>{{ session('success') }}</span>
+          </div>
+        </div>
+      @endif
+
+      @if($errors->any())
+        <div class="contact-flash contact-flash--error" role="alert">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 7.5v5.2"></path>
+            <path d="M12 16.4h.01"></path>
+          </svg>
+          <div>
+            <strong>Merci de vérifier votre message</strong>
+            <span>{{ $errors->first() }}</span>
+          </div>
+        </div>
+      @endif
+
+      <div class="contact-grid">
+        <aside class="contact-aside">
+          <span class="contact-kicker">Comment ça se passe</span>
+          <h2 class="contact-aside-title">Une réponse claire, rapidement</h2>
+
+          <ol class="contact-steps">
+            <li>
+              <span class="contact-step-num" aria-hidden="true">1</span>
+              <div>
+                <strong>Vous écrivez</strong>
+                <p>Décrivez votre besoin en quelques lignes et choisissez le sujet concerné.</p>
+              </div>
+            </li>
+            <li>
+              <span class="contact-step-num" aria-hidden="true">2</span>
+              <div>
+                <strong>Nous orientons</strong>
+                <p>Votre demande est transmise à la personne responsable du domaine.</p>
+              </div>
+            </li>
+            <li>
+              <span class="contact-step-num" aria-hidden="true">3</span>
+              <div>
+                <strong>Nous répondons</strong>
+                <p>Vous recevez une réponse utile, avec les prochaines étapes si besoin.</p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="contact-aside-meta">
+            <div>
+              <span>Délai de réponse</span>
+              <strong>24 à 48 h ouvrées</strong>
             </div>
-            <div class="contact-point">
-              <strong>Partenariats</strong>
-              <span>Actions communes, interventions et appuis.</span>
+            <div>
+              <span>Zone</span>
+              <strong>Bénin · Afrique de l'Ouest</strong>
             </div>
-            <div class="contact-point">
-              <strong>Boutique</strong>
-              <span>Produits, commandes et accompagnement.</span>
+            <div>
+              <span>Email</span>
+              <strong><a href="mailto:contact@quisolideo.com">contact@quisolideo.com</a></strong>
             </div>
           </div>
 
           <div class="contact-quick-links">
-            <a href="{{ route('trainings.index') }}" class="btn btn-outline-secondary btn-sm">Voir les formations</a>
-            <a href="{{ route('shop.index') }}" class="btn btn-outline-secondary btn-sm">Voir la boutique</a>
+            <a href="{{ route('trainings.index') }}" class="contact-quick-link">
+              Parcourir les formations
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path>
+              </svg>
+            </a>
+            <a href="{{ route('partners.index') }}" class="contact-quick-link">
+              Devenir partenaire
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path>
+              </svg>
+            </a>
           </div>
         </aside>
-      </div>
 
-      <div class="col-12 col-xl-7">
         <article class="contact-form-card">
-          <h3>Envoyer un message</h3>
+          <header class="contact-form-head">
+            <span class="contact-kicker">Formulaire</span>
+            <h2>Envoyer un message</h2>
+            <p>Les champs marqués d'un <span class="req" aria-hidden="true">*</span> sont obligatoires.</p>
+          </header>
 
           <form method="POST" action="{{ route('contact.submit') }}" class="contact-form-grid">
             @csrf
-            <div class="col-12 col-md-6">
-              <label class="form-label">Nom</label>
-              <input name="name" class="form-control" value="{{ old('name') }}" required>
-              @error('name')<div class="text-danger small mt-1">{{ $message }}</div>@enderror
+
+            <div class="contact-field">
+              <label for="contact-name">Nom complet <span class="req" aria-hidden="true">*</span></label>
+              <input
+                id="contact-name" name="name" type="text"
+                class="form-control @error('name') is-invalid @enderror"
+                value="{{ old('name') }}" autocomplete="name"
+                placeholder="Ex. Amina Dossou" required>
+              @error('name')<div class="invalid-feedback">{{ $message }}</div>@enderror
             </div>
 
-            <div class="col-12 col-md-6">
-              <label class="form-label">Email</label>
-              <input type="email" name="email" class="form-control" value="{{ old('email') }}" required>
-              @error('email')<div class="text-danger small mt-1">{{ $message }}</div>@enderror
+            <div class="contact-field">
+              <label for="contact-email">Adresse email <span class="req" aria-hidden="true">*</span></label>
+              <input
+                id="contact-email" name="email" type="email"
+                class="form-control @error('email') is-invalid @enderror"
+                value="{{ old('email') }}" autocomplete="email"
+                placeholder="vous@exemple.com" required>
+              @error('email')<div class="invalid-feedback">{{ $message }}</div>@enderror
             </div>
 
-            <div class="col-12">
-              <label class="form-label">Message</label>
-              <textarea name="message" class="form-control" rows="7" placeholder="Expliquez-nous votre besoin..." required>{{ old('message') }}</textarea>
-              @error('message')<div class="text-danger small mt-1">{{ $message }}</div>@enderror
+            <div class="contact-field contact-field--full">
+              <label for="contact-subject">Sujet <span class="contact-optional">(facultatif)</span></label>
+              <select id="contact-subject" name="subject" class="form-select @error('subject') is-invalid @enderror">
+                <option value="">Choisissez un sujet</option>
+                @foreach([
+                  'Formation & inscription',
+                  'Partenariat',
+                  'Édition / impression',
+                  'Presse / communication',
+                  'Autre demande',
+                ] as $subjectOption)
+                  <option value="{{ $subjectOption }}" @selected(old('subject') === $subjectOption)>{{ $subjectOption }}</option>
+                @endforeach
+              </select>
+              @error('subject')<div class="invalid-feedback">{{ $message }}</div>@enderror
             </div>
 
-            <div class="col-12 contact-submit-row">
-              <div class="contact-consent">En envoyant ce formulaire, vous acceptez d etre recontacte.</div>
-              <button class="btn btn-success contact-submit-btn" type="submit">Envoyer le message</button>
+            <div class="contact-field contact-field--full">
+              <label for="contact-message">Message <span class="req" aria-hidden="true">*</span></label>
+              <textarea
+                id="contact-message" name="message" rows="7"
+                class="form-control @error('message') is-invalid @enderror"
+                placeholder="Décrivez votre besoin, votre projet ou votre question…"
+                required>{{ old('message') }}</textarea>
+              @error('message')<div class="invalid-feedback">{{ $message }}</div>@enderror
+              <div class="contact-hint">Plus votre message est précis, plus notre réponse sera utile.</div>
+            </div>
+
+            <div class="contact-submit-row">
+              <p class="contact-consent">
+                En envoyant ce formulaire, vous acceptez d'être recontacté au sujet de votre demande.
+                Vos données ne sont jamais partagées.
+              </p>
+              <button class="btn contact-submit-btn" type="submit">
+                Envoyer le message
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 2 11 13"></path>
+                  <path d="M22 2 15 22l-4-9-9-4Z"></path>
+                </svg>
+              </button>
             </div>
           </form>
         </article>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <section class="contact-faq-section">
+    <div class="container px-3 px-md-4">
+      <div class="contact-faq-head">
+        <span class="contact-kicker">Questions fréquentes</span>
+        <h2>Avant de nous écrire</h2>
+      </div>
+
+      <div class="contact-faq-grid">
+        <article class="contact-faq">
+          <h3>Comment s'inscrire à une formation&nbsp;?</h3>
+          <p>Choisissez un parcours dans le catalogue, puis remplissez le formulaire d'inscription. Notre équipe confirme votre place et le calendrier.</p>
+          <a href="{{ route('trainings.index') }}">Voir le catalogue</a>
+        </article>
+
+        <article class="contact-faq">
+          <h3>Réalisez-vous des travaux d'impression&nbsp;?</h3>
+          <p>Oui. Édition, impression et supports de communication font partie de nos métiers. Décrivez votre besoin pour recevoir un devis adapté.</p>
+          <a href="#formulaire">Demander un devis</a>
+        </article>
+
+        <article class="contact-faq">
+          <h3>Peut-on visiter l'atelier&nbsp;?</h3>
+          <p>Les visites se font sur rendez-vous, dans le cadre d'un projet de formation ou de partenariat. Écrivez-nous pour convenir d'une date.</p>
+          <a href="#formulaire">Proposer une visite</a>
+        </article>
+      </div>
+    </div>
+  </section>
+</div>
 @endsection

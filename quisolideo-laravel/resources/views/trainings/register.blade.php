@@ -1,5 +1,7 @@
 @extends('layouts.app')
 
+@section('title', 'Inscription — ' . $training->title . ' — Éditions Qui Soli Deo')
+
 @section('content')
 @php
   $heroImage = $training->image ?: optional($training->images->first())->path;
@@ -10,13 +12,13 @@
     <a
       href="{{ route('trainings.show', $training->slug) }}"
       class="training-hero-back training-hero-back--icon text-decoration-none"
-      aria-label="Retour a la formation"
-      title="Retour a la formation"
+      aria-label="Retour à la formation"
+      title="Retour à la formation"
     >
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M15 18l-6-6 6-6"></path>
       </svg>
-      <span class="visually-hidden">Retour a la formation</span>
+      <span class="visually-hidden">Retour à la formation</span>
     </a>
 
     <div class="row g-4 align-items-end mt-2">

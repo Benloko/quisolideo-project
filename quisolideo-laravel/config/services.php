@@ -35,12 +35,6 @@ return [
         ],
     ],
 
-    'stripe' => [
-        'key' => env('STRIPE_KEY'),
-        'secret' => env('STRIPE_SECRET'),
-        'webhook_secret' => env('STRIPE_WEBHOOK_SECRET'),
-    ],
-
     'whatsapp' => [
         // E.164 digits only, without "+" and without spaces. Example: 2250700000000
         'number' => env('WHATSAPP_NUMBER', ''),

@@ -1,5 +1,8 @@
 @extends('layouts.app')
 
+@section('title', 'Galerie — Éditions Qui Soli Deo')
+@section('meta_description', "Photos d'ateliers, de projets, d'accompagnements et d'événements des Éditions Qui Soli Deo.")
+
 @section('content')
 @php
   $images = glob(public_path('assets/gallery/*.{jpg,jpeg,png,gif,webp}'), GLOB_BRACE) ?: [];
@@ -20,13 +23,13 @@
       'id' => 'projets',
       'badge' => 'Projets',
       'title' => 'Projets concrets',
-      'copy' => 'Des actions et realisations qui passent de l idee a l execution.',
+      'copy' => "Des actions et réalisations qui passent de l'idée à l'exécution.",
       'images' => $count ? array_slice($images, $chunkSize, $chunkSize) : [],
     ],
     [
       'id' => 'communaute',
-      'badge' => 'Communaute',
-      'title' => 'Communaute et partenariats',
+      'badge' => 'Communauté',
+      'title' => 'Communauté et partenariats',
       'copy' => 'Rencontres, collaborations et dynamique collective autour des initiatives.',
       'images' => $count ? array_slice($images, $chunkSize * 2) : [],
     ],
@@ -39,7 +42,7 @@
       <div>
         <span class="section-badge mb-2">Galerie</span>
         <h1 class="mb-2">Nos actions sur le terrain</h1>
-        <p class="mb-0">Photos d ateliers, projets, accompagnements et evenements Quisolideo.</p>
+        <p class="mb-0">Photos d'ateliers, projets, accompagnements et événements Quisolideo.</p>
       </div>
       <div class="gallery-page-stats" aria-label="Statistiques galerie">
         <div class="gallery-page-stat">
@@ -48,7 +51,7 @@
         </div>
         <div class="gallery-page-stat">
           <strong>3</strong>
-          <span>themes</span>
+          <span>thèmes</span>
         </div>
       </div>
     </div>
@@ -98,7 +101,7 @@
   </div>
 </section>
 
-<div class="modal fade" id="galleryLightbox" tabindex="-1" aria-hidden="true" aria-label="Apercu image">
+<div class="modal fade" id="galleryLightbox" tabindex="-1" aria-hidden="true" aria-label="Aperçu image">
   <div class="modal-dialog modal-dialog-centered modal-xl">
     <div class="modal-content gallery-lightbox-content">
       <div class="modal-header border-0 pb-0">

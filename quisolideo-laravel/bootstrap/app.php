@@ -11,9 +11,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->validateCsrfTokens(except: [
-            'stripe/webhook',
-        ]);
+        // Vercel termine le TLS en amont : on fait confiance aux en-têtes
+        // X-Forwarded-* pour que Laravel génère bien des URLs en https.
+        $middleware->trustProxies(at: '*');
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

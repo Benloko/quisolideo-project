@@ -1,12 +1,33 @@
 @extends('layouts.app')
 
+@php
+  $metaLead = trim((string) $training->short_description);
+  $metaDescription = $metaLead;
+  if ($metaLead === '' || mb_strlen($metaLead) < 80) {
+      $metaLead = rtrim($metaLead, " .;,");
+      $metaDescription = trim(
+          ($metaLead !== '' ? $metaLead . '. ' : '') .
+          'Formation proposée par les Éditions Qui Soli Deo au Bénin : programme, objectifs et inscription.'
+      );
+  }
+@endphp
+
+@section('title', $training->title . ' — Éditions Qui Soli Deo')
+@section('meta_description', $metaDescription)
+
 @section('content')
 @php
-  $heroImage = $training->image ?: optional($training->images->first())->path;
-
-  $videos = $training->videos ?? collect();
-  $hasVideos = $videos && $videos->count();
-  $heroVideoSources = $hasVideos ? $videos->take(5)->pluck('path')->values()->all() : [];
+  // Ne garde que les visuels réellement disponibles (évite les <img> cassées),
+  // avec une couverture de marque dédiée en dernier recours.
+  $fileExists = function ($path) {
+      if (! $path) {
+          return false;
+      }
+      if (preg_match('#^https?://#i', $path)) {
+          return true;
+      }
+      return is_file(public_path(ltrim((string) $path, '/')));
+  };
 
   $galleryImages = [];
   if ($training->image) {
@@ -17,7 +38,28 @@
           $galleryImages[] = $img->path;
       }
   }
-  $galleryImages = array_values(array_unique(array_filter($galleryImages)));
+  $galleryImages = array_values(array_unique(array_filter($galleryImages, $fileExists)));
+
+  if (! $galleryImages) {
+      $photo = 'assets/trainings/'.$training->slug.'.webp';
+      if (is_file(public_path($photo))) {
+          $galleryImages[] = asset($photo);
+      }
+  }
+
+  if (! $galleryImages) {
+      $cover = 'assets/covers/'.$training->slug.'.svg';
+      if (is_file(public_path($cover))) {
+          $galleryImages[] = asset($cover);
+      }
+  }
+
+  $heroImage = $galleryImages[0] ?? null;
+
+  $videos = $training->videos ?? collect();
+  $hasVideos = $videos && $videos->count();
+  $heroVideoSources = $hasVideos ? $videos->take(5)->pluck('path')->values()->all() : [];
+
   $heroImageSources = array_slice($galleryImages, 0, 5);
 
     $isLimeEqd = \Illuminate\Support\Str::startsWith((string) $training->slug, 'lime-eqd-');
@@ -80,7 +122,7 @@
   @endif
   <div class="container px-3 px-md-4">
     <a
-      href="{{ $isLimeEqd ? route('trainings.index', ['tab' => 'programmes']) : route('trainings.index') }}"
+      href="{{ $isLimeEqd ? route('trainings.index').'#lime-programme' : route('trainings.index') }}"
       class="training-hero-back training-hero-back--icon text-decoration-none"
       aria-label="Retour aux formations"
       title="Retour aux formations"
@@ -318,7 +360,7 @@
 
         <div class="mt-3">
           <label for="trainingQuestionInput" class="training-question-label">Votre question</label>
-          <textarea id="trainingQuestionInput" class="form-control" rows="4" placeholder="Ecrivez votre question ici..."></textarea>
+          <textarea id="trainingQuestionInput" class="form-control" rows="4" placeholder="Écrivez votre question ici…"></textarea>
         </div>
 
         <div class="training-question-actions mt-3">
